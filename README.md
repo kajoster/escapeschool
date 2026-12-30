@@ -1,1 +1,31 @@
-# escapeschool
+# Escape School
+
+Isometrinen 3D-palikkapeli, jossa karataan jälki-istunnosta. Peli on englanniksi. Osa [Pierupoikien Pelihallia](https://pierupojat.fi/).
+
+Pelaa: https://pierupojat.fi/escapeschool/
+
+- **Tarina:** heräät, syöt aamupalan ja menet kouluun, ja joudut jälki-istuntoon. Kymmenen huonetta, joka huone vaikeampi. Etsi avaimet ja mene vihreästä ovesta. Lopuksi pääset kotiin, ja seuraavana koulupäivänä opettajat ovat nopeampia.
+- **Opettajat:** punaiset silmät ja karttakeppi, jota he napauttavat omaan kämmeneensä. Punainen keila näyttää, mihin opettaja näkee. Väkivaltaa ei ole: kiinni jääneen opettaja taluttaa takaisin tuoliin, ja huone alkaa alusta.
+- **Yritykset:** joka huoneeseen on 10 yritystä. Kun ne loppuvat, on taas aamu ja peli alkaa alusta. Kolikot ja varusteet säilyvät.
+- **Kauppa:** kolikoilla saa varusteita (Speed Shoes, TURBO Speed Shoes, Sneaky Socks, Can of Beans, Key Magnet) ja kertakäyttöisiä apuvälineitä (lennokki, donitsi, herätyskello, hajupilvi, pahvilaatikko, kulkulupa). Jokaisen huoneen voi läpäistä ilman niitä.
+- **Kaverit:** enintään 10 pelaajaa samassa huoneessa. Kiinni jääneen kaverin vapauttaa koskettamalla, ja apuvälineitä voi antaa toiselle. Jokainen kaveri tuo joukkueelle 10 yritystä lisää. Koodi on kaksi sanaa, kuten FUNNY TIGER.
+- **Puhelin:** vasen peukalo ohjaa, napit oikealla. **Tietokone:** nuolet tai WASD, välilyönti hyppää, F pieru, E kyyry ja piilo, R apuväline, T vaihda väline, G anna kaverille, Q ja 1–6 äänet, K kauppa, rulla zoomaa.
+
+## Muokkaaminen
+
+Peli on pelkkiä staattisia tiedostoja, eikä sitä tarvitse kääntää. Kokeile omalla koneella: `python3 -m http.server`.
+
+- `js/tasot.js`: huoneet piirrettynä merkeillä, opettajien reitit ja puheet. Ohje on tiedoston alussa.
+- `js/saannot.js`: säännöt ilman grafiikkaa: opettajien aivot, näkeminen, äänet, avaimet ja apuvälineet.
+- `js/kauppa.js`: kaupan tavarat ja hinnat. `js/hahmot.js`: opettajien ulkonäkö ja asennot. `js/koulu.js`: seinät, huonekalut ja esineet.
+- `js/main.js`: pelin kulku, ohjaus, kamera, moninpeli ja valikot.
+- Juhlapelistä kopioitu pohja: `kuvaus.js`, `spritet.js`, `palikat.js`, `valot.js`, `nayttamo.js`, `hiukkaset.js`, `aanet.js`, `verkko.js` ja `sanat.js`.
+
+## Moninpeli
+
+Sama tapa kuin Juhlapelissä: yksi laite on isäntä ja muut yhdistävät siihen suoraan. Oma hahmo liikkuu heti omalla laitteella, ja huoneen tila lähetetään aina kokonaisena. Kun viestit tai huoneiden kartat muuttuvat, kasvata `VERSIO`-numeroa tiedostossa `js/verkko.js`.
+
+## Testit
+
+- `node test/huoneet.mjs` todistaa, että jokaisesta huoneesta pääsee pois ilman apuvälineitä ja kenenkään näkemättä. Aja aina, kun muutat huonetta.
+- `node test/selain.js` pelaa oikeaa peliä selaimessa, myös moninpeliä (ohje tiedoston alussa).

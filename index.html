@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Escape School</title>
+<meta name="description" content="You are in detention. Find the keys, duck behind the desks and sneak past the red-eyed teachers. A 3D block game for 1 to 10 players, right in the browser.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1a1836">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Escape School"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="style.css">
+</head><body data-tila="alku">
+<canvas id="kuva" aria-label="The school in 3D"></canvas><div id="reuna" aria-hidden="true"></div>
+
+<button id="kolikkoNappi" aria-label="Shop"><i aria-hidden="true"></i><b id="kolikot">0</b><span>SHOP</span></button>
+
+<main id="alku">
+  <h1 aria-label="Escape School"><i>E</i><i>S</i><i>C</i><i>A</i><i>P</i><i>E</i><i>S</i><i>C</i><i>H</i><i>O</i><i>O</i><i>L</i></h1>
+  <p id="alkuTieto"></p>
+  <button id="pelaa" class="iso kelt">PLAY!</button>
+  <button id="jatka" class="iso vihr" hidden></button>
+  <button id="kaverit" class="iso pink">WITH FRIENDS</button>
+  <div id="varit" role="group" aria-label="Your colour"></div>
+  <div class="rivi"><button id="ohjeet">How to play</button><button id="uusi" hidden>Start over</button><button class="koko"></button><button id="asenna" hidden>Install</button><a class="nappi" href="../Pelihalli/">Pelihalli</a></div>
+</main>
+
+<div id="hud">
+  <div id="vasen"><button id="valikko">MENU</button><button id="huone" hidden></button></div>
+  <div id="mittari"><b id="mNimi"></b><div id="mPalkki" role="progressbar" aria-labelledby="mNimi"><i></i><span id="mLuku"></span></div><span id="yritykset"></span></div>
+  <ol id="pisteet"></ol>
+  <p id="vihje"></p>
+</div>
+<div id="tyokalurivi"><div id="tyokalut" role="group" aria-label="Your tools"></div><button id="anna" class="pink" hidden>GIVE</button></div>
+<div id="ohjain"><div id="tatti" aria-hidden="true"><i></i></div><button id="aani" class="pink">TALK</button><button data-n="valine" id="valine">TOOL</button><button data-n="teko" id="teko">DUCK</button><button data-n="pieru" class="vihr">FART</button><button data-n="hyppy" class="sini">JUMP</button></div>
+<div id="huudot" hidden></div>
+<div id="puhe" hidden><div id="pKuva"></div><div><b id="pNimi"></b><p id="pTeksti" aria-live="polite"></p></div><i aria-hidden="true">▶</i></div>
+<p id="ilmoitus" role="status"></p>
+
+<div id="verho" hidden><section id="paneeli" role="dialog" aria-modal="true" aria-labelledby="pOtsikko"><header><h2 id="pOtsikko"></h2><button id="pSulje">CLOSE</button></header><div id="pSisus"></div></section></div>
+<div id="lataus"><b>The school bell is ringing…</b></div>
+<noscript>Escape School needs JavaScript.</noscript>
+<script>if (location.hostname === 'pierupojat.fi') import('/tilastot.js').catch(() => {});</script>
+<script src="vendor/peerjs.min.js"></script><script src="vendor/qrcode.js"></script>
+<script type="module" src="js/main.js"></script>
+</body></html>

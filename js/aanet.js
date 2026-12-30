@@ -1,4 +1,4 @@
-// Kaikki äänet tehdään koodilla. Pohja on Juhlapelistä (js/aanet.js) ja pierut Pierupelistä. Koulun omat äänet ja synkät soinnut ovat sfx- ja SOINNUT-tauluissa.
+// Kaikki äänet tehdään koodilla. Pohja on Juhlapelistä (js/aanet.js) ja pierut Pierupelistä. Koulun omat äänet ja iloiset hiipimissoinnut ovat sfx- ja SOINNUT-tauluissa.
 let ac, out, music, noise, kaiku, tuuliF, tuuliG;
 export const sound = {on: true, music: true};
 export function unlock() {
@@ -100,15 +100,15 @@ export const sfx = {
   liekki() { hiss(.8, 480, .3); kello(64, 1.2, 0, .08); }, puh() { hiss(.5, 420, .3); }, tumps() { tone(95, 48, .3, 'sine', .28, 0, .01, .2); }, pling() { kello(81, 1, 0, .1); }, basso() { tone(98, 62, .5, 'sine', .22, 0, .02, .3); }, hihat() { hiss(.09, 4200, .07); }, rumpu() { tone(140, 65, .4, 'sine', .25); this.pling(); }, rumpu2() { tone(120, 60, .4, 'sine', .18); }, suihku() { hiss(.4, 1200, .22); }, loiske() { hiss(.6, 700, .3); },
   tuuli(v = 1) { hiss(2.6, 380, .7 * v); }, kuorsaus(v = 1) { tone(70, 95, .8, 'triangle', .1 * v, 0, .2); }, ini() { tone(880, 930, .7, 'sine', .012, 0, .2); }, pisto() { tone(620, 330, .2, 'sine', .1); }, putous() { tone(520, 120, 1.1, 'sine', .14, 0, .05); }, nousu() { tone(280, 900, 1, 'sine', .025, 0, .2); }, rasahdus() { for (let i = 0; i < 4; i++) setTimeout(() => hiss(.08, 2200 + Math.random() * 1500, .1), 500 + Math.random() * 900); },
   // karttakeppi kämmeneen, sydän, narahdus, kello, ovi, liitu
-  kepi(v = 1) { tone(620, 210, .07, 'triangle', .2 * v, 0, .003, .5); hiss(.05, 1900, .3 * v); }, sydan(v = 1) { tone(62, 40, .18, 'sine', .34 * v, 0, .01, 0); tone(55, 36, .2, 'sine', .26 * v, .2, .01, 0); }, narina(v = 1) { tone(310, 720, .22, 'sawtooth', .05 * v, 0, .02, .5); tone(690, 260, .2, 'sawtooth', .04 * v, .2, .02, .5); },
-  soi(v = 1) { for (let i = 0; i < 8; i++) tone(i % 2 ? 1180 : 980, i % 2 ? 1180 : 980, .09, 'square', .035 * v, i * .08, .005, .3); }, ovi() { tone(120, 74, .7, 'sawtooth', .06, 0, .1); hiss(.6, 500, .2); kello(67, 1.4, .3, .1); kello(74, 1.6, .45, .1); }, liitu(v = 1) { hiss(.1, 3600, .1 * v); },
-  huomasi() { tone(196, 392, .16, 'square', .07, 0, .01); tone(415, 415, .5, 'square', .05, .15, .01); }, kiinni() { [57, 53, 50, 45].forEach((n, i) => tone(hz(n), hz(n) * .98, .4, 'triangle', .14, i * .17, .02)); }, avain() { [76, 83, 88].forEach((n, i) => kello(n, 1.1, i * .08, .1)); }, vapaa() { [72, 76, 79, 84].forEach((n, i) => kello(n, .8, i * .06, .1)); }, kuiske() { hiss(.5, 2600, .12); }, nam() { for (const at of [0, .22, .44]) tone(210, 120, .1, 'triangle', .12, at); },
+  kepi(v = 1) { tone(760, 560, .06, 'sine', .13 * v, 0, .004, .2); }, varpaat(v = 1) { tone(520, 500, .07, 'triangle', .06 * v, 0, .004, .2); tone(660, 640, .07, 'triangle', .05 * v, .16, .004, .2); }, narina(v = 1) { tone(520, 980, .14, 'sine', .1 * v, 0, .02, .2); tone(980, 620, .14, 'sine', .08 * v, .14, .02, .2); },
+  soi(v = 1) { for (let i = 0; i < 8; i++) kello(i % 2 ? 88 : 84, .25, i * .08, .05 * v); }, ovi() { [67, 72, 76, 79].forEach((n, i) => kello(n, 1.2, i * .1, .1)); }, liitu(v = 1) { hiss(.08, 2600, .05 * v); },
+  huomasi() { tone(330, 660, .16, 'triangle', .13, 0, .01, .2); tone(660, 520, .2, 'triangle', .11, .17, .01, .2); }, kiinni() { [67, 65, 64, 60].forEach((n, i) => tone(hz(n), hz(n) * .985, .3, 'triangle', .11, i * .16, .02, .3)); }, avain() { [76, 83, 88].forEach((n, i) => kello(n, 1.1, i * .08, .1)); }, vapaa() { [72, 76, 79, 84].forEach((n, i) => kello(n, .8, i * .06, .1)); }, kuiske() { hiss(.5, 2600, .12); }, nam() { for (const at of [0, .22, .44]) tone(210, 120, .1, 'triangle', .12, at); },
   boing() { tone(200, 480, .35, 'sine', .15, 0, .02, .3); }, roar() { tone(98, 52, 1.3, 'triangle', .24, 0, .15); hiss(1, 220, .3); }
 };
 // Musiikki ei koskaan toistu samanlaisena: hidas sointumatto vaihtuu joka kahdeksas sekunti, ja sen päällä soi harvakseltaan
 // yksittäisiä kellon ja huilun ääniä soinnun sävelistä. Joka vuodenajalla on omat soinnut. Loppujuhlassa ääniä on enemmän.
 const SOINNUT = {
-  kammo: [[38, 45, 53, 57, 60], [37, 44, 52, 56, 59], [34, 41, 50, 53, 57], [33, 40, 49, 52, 58]], koti: [[48, 55, 60, 64, 71], [45, 52, 60, 64, 67], [41, 48, 57, 64, 69], [43, 50, 59, 62, 69]],
+  koulu: [[48, 55, 60, 64, 67], [45, 52, 60, 64, 69], [41, 48, 57, 60, 65], [43, 50, 59, 62, 67]], koti: [[48, 55, 60, 64, 71], [45, 52, 60, 64, 67], [41, 48, 57, 64, 69], [43, 50, 59, 62, 69]],
   talvi: [[45, 52, 57, 60, 64], [41, 48, 57, 60, 67], [48, 55, 59, 64, 67], [43, 50, 57, 59, 62]], kevat: [[48, 55, 60, 64, 71], [45, 52, 60, 64, 67], [41, 48, 57, 64, 69], [43, 50, 59, 62, 69]],
   kesa: [[43, 50, 59, 62, 66], [48, 55, 59, 64, 67], [40, 47, 55, 62, 67], [50, 57, 62, 64, 69]], syksy: [[50, 57, 60, 65, 69], [46, 53, 62, 65, 69], [41, 48, 57, 60, 67], [48, 55, 60, 62, 67]]
 };
@@ -120,7 +120,7 @@ function matto(l, at, d, vol) { // sointu, jossa kaksi hieman eri vireistä ää
 }
 function huilu(n, at, d, vol) { const t = ac.currentTime + at, o = ac.createOscillator(), v = ac.createOscillator(), vg = ac.createGain(), g = ac.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(hz(n) * .985, t); o.frequency.linearRampToValueAtTime(hz(n), t + .25); v.frequency.value = 4.6; vg.gain.setValueAtTime(0, t); vg.gain.linearRampToValueAtTime(hz(n) * .006, t + d * .7); v.connect(vg).connect(o.frequency); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .35); g.gain.linearRampToValueAtTime(vol * .7, t + d * .7); g.gain.linearRampToValueAtTime(0, t + d); o.connect(g); g.connect(out); g.connect(kaiku); for (const q of [o, v]) { q.start(t); q.stop(t + d + .1); } }
 setInterval(() => {
-  if (!ac) return; aika0 = ac.currentTime; tuuliG.gain.setTargetAtTime(ready() ? .035 + .03 * Math.sin(aika0 * .23) * Math.sin(aika0 * .09) : 0, aika0, 1.5); tuuliF.frequency.setTargetAtTime(330 + 140 * Math.sin(aika0 * .17), aika0, 2);
+  if (!ac) return; aika0 = ac.currentTime; tuuliG.gain.setTargetAtTime(ready() ? .006 + .004 * Math.sin(aika0 * .23) * Math.sin(aika0 * .09) : 0, aika0, 1.5); tuuliF.frequency.setTargetAtTime(330 + 140 * Math.sin(aika0 * .17), aika0, 2);
   if (!ready() || !sound.music || !music) { seur = 0; return; } if (!seur) { seur = seurKello = aika0 + .3; }
   const d = vauhti ? 5 : 8, R = Math.random; if (aika0 > seur + 2) seur = aika0; if (aika0 > seurKello + 2) seurKello = aika0; const l = SOINNUT[music][(sointu + 3) % 4];
   if (seur < aika0 + .3) { matto(SOINNUT[music][sointu % 4], seur - aika0, d, .05); if (R() < .55) huilu(SOINNUT[music][sointu % 4][2 + (R() * 3 | 0)] + 12, seur - aika0 + 1.5 + R() * 2, 2.6 + R() * 1.6, .035); sointu++; seur += d; }

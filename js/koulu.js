@@ -4,15 +4,15 @@ import {C, LATTIA, SEINA, MATALA, KORKEA, KAAPPI} from './saannot.js';
 // lattian kaksi väriä, seinä, paneeli, huonekalu, korostus, lamput
 const TYYLIT = {
   koti: {l: ['#d9a566', '#cf9858'], s: '#ffe2b0', p: '#f0b96a', h: '#b06a34', k: '#2277ea', lamppu: '#ffe0a0', pinta: 'lauta'},
-  luokka: {l: ['#8f9b86', '#7f8c78'], s: '#7d8fa0', p: '#4d5d70', h: '#b57a40', k: '#c94f3a', lamppu: '#ffe2ae', pinta: 'sileä'},
-  kirjasto: {l: ['#8a5a36', '#7f5230'], s: '#5f7a64', p: '#3a5244', h: '#6b3f24', k: '#d8a63a', lamppu: '#ffd08a', pinta: 'lauta'},
-  labra: {l: ['#a9b9bd', '#93a5ab'], s: '#6f9298', p: '#466a72', h: '#dfe7ea', k: '#6fdc4a', lamppu: '#d6ffe6', pinta: 'sileä'},
-  ruokala: {l: ['#c9b58c', '#a98f68'], s: '#a8705c', p: '#7a4438', h: '#d8dde4', k: '#e8a02a', lamppu: '#ffdca0', pinta: 'sileä'},
-  musiikki: {l: ['#7a4a5c', '#6e4052'], s: '#6a5a8c', p: '#463a68', h: '#2a2a36', k: '#ffc928', lamppu: '#ffc8e8', pinta: 'kangas'},
-  kuvis: {l: ['#b0a48e', '#a3967f'], s: '#8a7ab0', p: '#5a4c84', h: '#c9954e', k: '#e23fd2', lamppu: '#fff0c8', pinta: 'lauta'},
-  sali: {l: ['#c98f4a', '#c18743'], s: '#6d88b0', p: '#c23030', h: '#d9722c', k: '#ffffff', lamppu: '#ffeac0', pinta: 'lauta'},
-  kellari: {l: ['#5c5f6b', '#525560'], s: '#575a68', p: '#3c3f4c', h: '#7a5a3c', k: '#9aa04a', lamppu: '#ffb060', pinta: 'kivi'},
-  rehtori: {l: ['#6d2430', '#5f1d29'], s: '#4f3a44', p: '#2e1f28', h: '#5a2f1c', k: '#e0b040', lamppu: '#ffb890', pinta: 'kangas'}
+  luokka: {l: ['#d3dcc4', '#bccbb0'], s: '#a9cbe4', p: '#6f9cc4', h: '#b57a40', k: '#c94f3a', lamppu: '#ffe2ae', pinta: 'sileä'},
+  kirjasto: {l: ['#8a5a36', '#7f5230'], s: '#a8d0ac', p: '#5f9474', h: '#6b3f24', k: '#d8a63a', lamppu: '#ffd08a', pinta: 'lauta'},
+  labra: {l: ['#a9b9bd', '#93a5ab'], s: '#a4d6dc', p: '#5fa0ac', h: '#dfe7ea', k: '#6fdc4a', lamppu: '#d6ffe6', pinta: 'sileä'},
+  ruokala: {l: ['#c9b58c', '#a98f68'], s: '#ffc9a4', p: '#d8805c', h: '#d8dde4', k: '#e8a02a', lamppu: '#ffdca0', pinta: 'sileä'},
+  musiikki: {l: ['#b8788e', '#aa6c82'], s: '#c0aee8', p: '#8672bc', h: '#2a2a36', k: '#ffc928', lamppu: '#ffc8e8', pinta: 'kangas'},
+  kuvis: {l: ['#b0a48e', '#a3967f'], s: '#cdbcf0', p: '#927ec8', h: '#c9954e', k: '#e23fd2', lamppu: '#fff0c8', pinta: 'lauta'},
+  sali: {l: ['#c98f4a', '#c18743'], s: '#a8c4ec', p: '#c23030', h: '#d9722c', k: '#ffffff', lamppu: '#ffeac0', pinta: 'lauta'},
+  kellari: {l: ['#a4a8b4', '#969aa8'], s: '#b0b6c6', p: '#7c8498', h: '#7a5a3c', k: '#9aa04a', lamppu: '#ffb060', pinta: 'kivi'},
+  rehtori: {l: ['#b04a58', '#a2404e'], s: '#e0bcc4', p: '#a06a78', h: '#5a2f1c', k: '#e0b040', lamppu: '#ffb890', pinta: 'kangas'}
 };
 const KIRJAT = ['#c23030', '#2a59b8', '#3fae3a', '#ffc928', '#8a3aa0', '#e07a2a', '#e6e0cc', '#2d7f8c'];
 function hylly(k, y, r, tyyli) { // korkea hylly, 3 riviä kirjoja tai laatikoita
@@ -54,7 +54,7 @@ export function rakenna(T, yo = true) {
   const op = t.opet.find(q => q.laji === 'luokka'), bx = op ? T.X(op.c) : 0;
   if (!koti && t.tyyli !== 'sali' && t.tyyli !== 'kellari' && vapaa('z', bx, 4)) { k.b(8.4, 2.9, .2, '#8a5a36', bx, 2, -Z + .1, {t: 'lauta'}); k.b(8, 2.5, .14, '#1f4a3a', bx, 2.2, -Z + .18, {t: 'kangas'}); for (let i = 0; i < 4; i++) { let x = bx - 3.5; while (x < bx + 2.4) { const l = .3 + r() * .9; k.b(l, .1, .04, '#dfeee2', x + l / 2, 4.2 - i * .5, -Z + .27, {r: 0}); x += l + .25; } } k.b(7, .14, .4, '#8a5a36', bx, 1.98, -Z + .3); }
   for (let i = 0; i < w; i++) { const x = T.X(i); if (r() < .45 && vapaa('z', x, 1.5) && (Math.abs(x - bx) > 5.6 || t.tyyli === 'sali')) { const c = KIRJAT[r() * 8 | 0]; k.b(1.5, 1.9, .1, '#f6f0dc', x, 2.4, -Z + .08); k.b(1.2, 1.1, .06, c, x, 3, -Z + .14); k.b(.5, .5, .06, KIRJAT[r() * 8 | 0], x + r() * .4 - .2, 3.2, -Z + .18); } }
-  for (let j = 0; j < h; j += 2) { const z = T.Z(j) + 1.5; if (z > Z - 2 || !vapaa('x', z, 1.6) || t.tyyli === 'kellari' && j % 4) continue; k.b(.2, 2.7, 2.9, '#f2e6c8', -X + .04, 2.1, z); k.b(.14, 2.3, 2.5, koti ? '#bfe8ff' : '#31478c', -X + .12, 2.3, z, {t: 'valo'}); k.b(.18, 2.3, .14, '#f2e6c8', -X + .14, 2.3, z); k.b(.18, .14, 2.5, '#f2e6c8', -X + .14, 3.4, z); if (j % 4 === 0) valot.push([-X + 3, z, 7, koti ? '#ffe9b8' : '#6f8cff', koti ? .5 : .55]); }
+  for (let j = 0; j < h; j += 2) { const z = T.Z(j) + 1.5; if (z > Z - 2 || !vapaa('x', z, 1.6) || t.tyyli === 'kellari' && j % 4) continue; k.b(.2, 2.7, 2.9, '#f2e6c8', -X + .04, 2.1, z); k.b(.14, 2.3, 2.5, '#bfe8ff', -X + .12, 2.3, z, {t: 'valo'}); k.b(.18, 2.3, .14, '#f2e6c8', -X + .14, 2.3, z); k.b(.18, .14, 2.5, '#f2e6c8', -X + .14, 3.4, z); if (j % 4 === 0) valot.push([-X + 3, z, 7, '#ffe9b8', koti ? .5 : .3]); }
   // kello seinällä
   if (vapaa('x', -Z + 1.5, 1)) { k.l(.8, .8, .16, '#1c2140', -X + .1, 5, -Z + 1.6, {n: 14, rz: Math.PI / 2}); k.l(.66, .66, .2, '#fff', -X + .12, 5.0, -Z + 1.6, {n: 14, rz: Math.PI / 2}); }
   // huonekalut
@@ -68,7 +68,7 @@ export function rakenna(T, yo = true) {
   for (const a of T.narisee) { k.l(1.15, 1.2, .07, '#62c93a', a.x, 0, a.z, {n: 11}); k.l(.5, .55, .12, '#8fe85a', a.x + .3, 0, a.z - .2, {n: 9}); k.l(.3, .34, .09, '#62c93a', a.x - 1, 0, a.z + .8, {n: 8}); }
   for (const a of T.kytkimet) k.b(2.2, .1, 2.2, '#1c2140', a.x, 0, a.z);
   // lamput roikkuvat rivissä
-  const nl = Math.max(2, Math.round(w / 5)); for (let i = 0; i < nl; i++) for (const s of h > 9 ? [-.5, .5] : [0]) valot.push([(i + .5) / nl * w * C - X, s * Z, 9.5, y.lamppu, koti ? .3 : t.pimeys > .7 ? .16 : .6]);
+  const nl = Math.max(2, Math.round(w / 5)); for (let i = 0; i < nl; i++) for (const s of h > 9 ? [-.5, .5] : [0]) valot.push([(i + .5) / nl * w * C - X, s * Z, 9.5, y.lamppu, koti ? .3 : .28]);
   return {o: k.tee(), valot, y, X, Z, H};
 }
 // Esineet, jotka liikkuvat tai katoavat. Näitä pyydetään joka kuvassa näyttämöltä (nayttamo.js).

@@ -9,6 +9,7 @@ Pelaa: https://pierupojat.fi/escapeschool/
 - **Yritykset:** joka huoneeseen on 10 yritystä. Kun ne loppuvat, on taas aamu ja peli alkaa alusta. Kolikot ja varusteet säilyvät.
 - **Kauppa:** kolikoilla saa varusteita (Speed Shoes, TURBO Speed Shoes, Sneaky Socks, Can of Beans, Key Magnet) ja kertakäyttöisiä apuvälineitä (lennokki, donitsi, herätyskello, hajupilvi, pahvilaatikko, kulkulupa). Jokaisen huoneen voi läpäistä ilman niitä.
 - **Kaverit:** enintään 10 pelaajaa samassa huoneessa. Kiinni jääneen kaverin vapauttaa koskettamalla, ja apuvälineitä voi antaa toiselle. Jokainen kaveri tuo joukkueelle 10 yritystä lisää. Koodi on kaksi sanaa, kuten FUNNY TIGER.
+- **Tekoälykaverit:** valikosta 0–3 (Robo Pip, Robo Dot, Robo Zip), oletuksena kaksi. Ne yrittävät itsekin paeta, hakevat enintään puolet avaimista, avaavat portin, varoittavat, houkuttelevat opettajan pois, antavat epäonnistumisen jälkeen apuvälineen ja pelastavat kiinni jääneen. Botin kiinni jääminen ei vie yritystä.
 - **Puhelin:** vasen peukalo ohjaa, napit oikealla. **Tietokone:** nuolet tai WASD, välilyönti hyppää, F pieru, E kyyry ja piilo, R apuväline, T vaihda väline, G anna kaverille, Q ja 1–6 äänet, K kauppa, rulla zoomaa.
 
 ## Muokkaaminen
@@ -17,7 +18,8 @@ Peli on pelkkiä staattisia tiedostoja, eikä sitä tarvitse kääntää. Kokeil
 
 - `js/tasot.js`: huoneet piirrettynä merkeillä, opettajien reitit ja puheet. Ohje on tiedoston alussa.
 - `js/saannot.js`: säännöt ilman grafiikkaa: opettajien aivot, näkeminen, äänet, avaimet ja apuvälineet.
-- `js/kauppa.js`: kaupan tavarat ja hinnat. `js/hahmot.js`: opettajien ulkonäkö ja asennot. `js/koulu.js`: seinät, huonekalut ja esineet.
+- `js/botit.js`: tekoälykaverit ilman grafiikkaa.
+- `js/kauppa.js`: kaupan tavarat ja hinnat. `js/hahmot.js`: oppilaiden ja opettajien ulkonäkö ja asennot. `js/koulu.js`: seinät, huonekalut ja esineet.
 - `js/main.js`: pelin kulku, ohjaus, kamera, moninpeli ja valikot.
 - Juhlapelistä kopioitu pohja: `kuvaus.js`, `spritet.js`, `palikat.js`, `valot.js`, `nayttamo.js`, `hiukkaset.js`, `aanet.js`, `verkko.js` ja `sanat.js`.
 
@@ -28,4 +30,5 @@ Sama tapa kuin Juhlapelissä: yksi laite on isäntä ja muut yhdistävät siihen
 ## Testit
 
 - `node test/huoneet.mjs` todistaa, että jokaisesta huoneesta pääsee pois ilman apuvälineitä ja kenenkään näkemättä. Aja aina, kun muutat huonetta.
+- `node test/botit.mjs` ajaa tekoälykavereita joka huoneessa.
 - `node test/selain.js` pelaa oikeaa peliä selaimessa, myös moninpeliä (ohje tiedoston alussa).

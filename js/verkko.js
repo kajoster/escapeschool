@@ -3,7 +3,7 @@
 // Yhteydessä on kaksi kaistaa: varma tapahtumille ja nopea sijainneille. Nopea ei jää odottamaan kadonnutta pakettia.
 // Kun viestit muuttuvat, kasvata VERSIO-numeroa.
 import {arvoKoodi, cleanCode} from './sanat.js';
-export const PELAAJIA = 10, VERSIO = 2;
+export const PELAAJIA = 10, VERSIO = 3;
 const PREFIX = 'escapeschool-';
 const tunnus = koodi => PREFIX + koodi.toLowerCase().replace(' ', '-');
 export const net = {mode: 'solo', code: '', id: 0, on: {}, count: 1, ping: 0, route: ''};

@@ -4,7 +4,7 @@
 import {TASOT} from './tasot.js';
 export const C = 3, JUOKSU = 9, HIIPI = 4.6, YRITYKSIA = 10, SADE = .7;
 export const LATTIA = 0, SEINA = 1, MATALA = 2, KORKEA = 3, KAAPPI = 4, PORTTI = 5;
-const LAJI = {'#': SEINA, d: MATALA, D: MATALA, s: KORKEA, L: KAAPPI, g: PORTTI}, hyp = Math.hypot, rajaa = (v, a, b) => Math.max(a, Math.min(b, v));
+const LAJI = {'#': SEINA, d: MATALA, D: MATALA, s: KORKEA, L: KAAPPI, g: PORTTI, o: MATALA, f: KORKEA}, hyp = Math.hypot, rajaa = (v, a, b) => Math.max(a, Math.min(b, v));
 export const kulma = d => Math.atan2(Math.sin(d), Math.cos(d));
 
 // --- Kartta ---
@@ -54,13 +54,30 @@ function kulje(M, o, x, z, v, dt) { // true = perillä
 const vaihda = (o, tila, t = 0) => { o.tila = tila; o.t = t; o.polku = null; };
 export const pilvessa = (M, p) => M.esineet.some(e => e.l === ESINE.pilvi && hyp(e.x - p.x, e.z - p.z) < 4.2);
 export function nakee(M, o, p) {
-  if (p.kiinni || p.ulkona || p.suoja > 0 || (p.piilo && p.nahty !== o.id) || (p.laatikko && !p.liikkuu) || pilvessa(M, p)) return 0;
+  if (o.d.laji === 'vanhempi' || p.kiinni || p.ulkona || p.suoja > 0 || (p.piilo && p.nahty !== o.id) || (p.laatikko && !p.liikkuu) || pilvessa(M, p)) return 0;
   const dx = p.x - o.x, dz = p.z - o.z, d = hyp(dx, dz), n = o.d.n; if (d > n) return 0; const lahella = d < 1.9; if (!lahella && Math.abs(kulma(Math.atan2(dx, dz) - o.r)) > o.d.a) return 0;
   const kyyry = p.kyyry && !(p.y > .6); if (!esteeton(M.T, M.S, o.x, o.z, p.x, p.z, kyyry)) return 0; return (lahella ? 6 : 3.4 - 2.4 * d / n) * (kyyry ? .7 : 1) * (p.bot ? .6 : 1);
 }
-export function melu(M, x, z, r) { let n = 0; for (const o of M.opet) if ('tmk'.includes(o.tila) && hyp(o.x - x, o.z - z) < r) { vaihda(o, 'm'); o.kx = x; o.kz = z; n++; } return n; }
+export function melu(M, x, z, r) { let n = 0; for (const o of M.opet) if (o.d.laji !== 'vanhempi' && 'tmk'.includes(o.tila) && hyp(o.x - x, o.z - z) < r) { vaihda(o, 'm'); o.kx = x; o.kz = z; n++; } return n; }
 
+// Äiti ja isä: ensin kiltti kehotus, sitten kiire. Kiinni jäänyt viedään takaisin sänkyyn, eikä se vie yritystä.
+export const PUHEET = ['Sweetie, now you need to go to school!', 'Hurry up, Sweetie!', 'GO TO SCHOOL! NOW!', 'You will be LATE!', 'Have a nice day, Sweetie!'];
+function vanhempi(M, o, dt) {
+  const {T, S} = M, d = o.d, l = M.P.filter(p => !p.bot && !p.kiinni && !p.ulkona).sort((a, b) => hyp(a.x - o.x, a.z - o.z) - hyp(b.x - o.x, b.z - o.z)), p = l[0], sano = i => M.viesti('puhui', o.id, i); o.odota ??= d.s; o.sanoT = (o.sanoT ?? 0) - dt;
+  if (o.tila === 't') {
+    const vanha = o.odota; o.odota -= dt; if (hyp(o.x - T.X(d.c), o.z - T.Z(d.r)) > .1) { o.nakyy = KAVELEE; kulje(M, o, T.X(d.c), T.Z(d.r), d.v * 1.5, dt); } else { o.nakyy = TYO; if (p) kaanny(o, Math.atan2(p.x - o.x, p.z - o.z), dt, 4); }
+    const ohi = s => vanha > d.s - s && o.odota <= d.s - s; if (o.l === 0 && ohi(.4)) sano(0); if (o.l === 1 && ohi(5)) sano(1); if (o.odota <= 0 && p) { vaihda(o, 'j'); sano(2); o.sanoT = 3; if (o.l === 0) M.viesti('suuttui'); }
+  } else { // juoksee lähimmän perään
+    o.nakyy = JAHTAA; if (!p) { vaihda(o, 't'); o.odota = d.s; o.nakyy = KAVELEE; } else {
+      const e = hyp(p.x - o.x, p.z - o.z); if (o.sanoT <= 0) { o.sanoT = 3.5; sano(o.l ? 3 : 2); }
+      if (e < 5 && ruutu(T, S, T.c(p.x), T.r(p.z)) === LATTIA && esteeton(T, S, o.x, o.z, p.x, p.z, 1)) { o.polku = null; o.pa = ''; kaanny(o, Math.atan2(p.x - o.x, p.z - o.z), dt, 9); const k = Math.min(e, d.j * dt) / (e || 1); o.x += (p.x - o.x) * k; o.z += (p.z - o.z) * k; } else kulje(M, o, p.x, p.z, d.j, dt);
+      if (e < (p.y > .6 ? 3.2 : 1.6) && !(p.suoja > 0)) { p.kiinni = o.id; o.kohde = p.id; vaihda(o, 'v'); const t = tuoli(T, p.id); o.vv = Math.max(8.5, reitti(T, S, o.x, o.z, t.x, t.z).length * C / 3.4); o.odota = d.s; M.viesti('nappi', p.id, o.id); }
+    }
+  }
+  o.f = o.nakyy;
+}
 function opettaja(M, o, dt) {
+  if (o.d.laji === 'vanhempi' && 'tj'.includes(o.tila)) return vanhempi(M, o, dt);
   const {T, S} = M, d = o.d; o.t += dt; let ep = 0;
   if ('tmkj'.includes(o.tila)) for (const p of M.P) { // epäilys kasvaa, kun oppilas on keilassa
     const n = nakee(M, o, p); let e = o.ep[p.id] || 0; e = n ? Math.min(1, e + n * M.tarkka * dt) : Math.max(0, e - dt * .55); o.ep[p.id] = e; ep = Math.max(ep, e);
@@ -114,7 +131,7 @@ export function askel(M, dt) {
   for (const o of M.opet) opettaja(M, o, dt); for (const e of [...M.esineet]) esine(M, e, dt);
   for (const p of M.P) {
     if (p.kiinni || p.ulkona || p.piilo) continue; const r = p.magneetti ? 5.5 : 1.7, lahi = (a, s) => hyp(a.x - p.x, a.z - p.z) < s;
-    T.avaimet.forEach((a, i) => { if (S.k[i] < 0 && (!p.bot || p.maali === 'avain' + i) && lahi(a, a.laji ? 2.6 : r) && (!p.magneetti || a.laji || esteeton(T, S, p.x, p.z, a.x, a.z, 0))) { S.k[i] = p.id; M.viesti('avain', i, p.id); M.muuttui(); if (S.k.every(k => k >= 0)) { S.ov = 1; M.viesti('ovi'); } } });
+    T.avaimet.forEach((a, i) => { if (S.k[i] < 0 && (!p.bot || p.maali === 'avain' + i) && lahi(a, a.laji ? 3.2 : r) && (!p.magneetti || a.laji || esteeton(T, S, p.x, p.z, a.x, a.z, 0))) { S.k[i] = p.id; M.viesti('avain', i, p.id); M.muuttui(); if (S.k.every(k => k >= 0)) { S.ov = 1; M.viesti('ovi'); } } });
     T.kolikot.forEach((a, i) => { if (!S.c[i] && !p.bot && lahi(a, r)) { S.c[i] = 1; M.viesti('kolikko', i); M.muuttui(); } });
     if (!S.sw) for (const a of T.kytkimet) if (lahi(a, 1.7)) { S.sw = 1; M.viesti('kytkin', a.x, a.z); M.muuttui(); }
     if (!p.kyyry && !p.sukat && p.liikkuu && !(p.y > .3)) T.narisee.forEach((a, i) => { if (lahi(a, 1.5) && M.saako('q' + i, 1.6)) { M.viesti('narina', a.x, a.z); melu(M, a.x, a.z, 15); } });

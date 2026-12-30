@@ -25,7 +25,9 @@ export const OPET = [
   {nimi: 'Mrs. Cobweb', takki: '#514a66', housut: '#2d2940', iho: HARMAA, tukka: 'pitka', tv: '#d9d9e6', hame: 1},
   {nimi: 'Principal Dread', takki: '#17171f', housut: '#101018', iho: KALPEA, tukka: 'kruunu', tv: '#26262e', solmio: '#d01f2c', viitta: '#8a1020', viikset: 1},
   {nimi: 'Miss Ironside', takki: '#5a5f6b', housut: '#33363f', iho: KALPEA, tukka: 'nuttura', tv: '#1f2027', lasit: 1, hame: 1},
-  {nimi: 'Mr. Frost', takki: '#4a6f92', housut: '#26384c', iho: HARMAA, tukka: 'pysty', tv: '#e8f2fa', solmio: '#1d2c44'}
+  {nimi: 'Mr. Frost', takki: '#4a6f92', housut: '#26384c', iho: HARMAA, tukka: 'pysty', tv: '#e8f2fa', solmio: '#1d2c44'},
+  // vanhemmat, ensin kiltteinä ja sitten samat vihaisina (sama järjestys)
+  ...[0, 1].flatMap(vihainen => [{nimi: 'Mom', takki: '#ff7ab0', housut: '#5a6ad8', iho: vihainen ? '#ff9a78' : '#ffd0a0', tukka: 'pitka', tv: '#a8582a', hame: 1, koti: 1, vihainen}, {nimi: 'Dad', takki: '#4fb0e8', housut: '#7a5a3c', iho: vihainen ? '#ff9070' : '#f2c090', tukka: 'pysty', tv: '#5a3a22', viikset: 1, koti: 1, vihainen}].map(q => ({...q, avain: q.nimi + vihainen})))
 ];
 export const SILMAT = {y: 3.76, z: .74, x: .27}; // mistä silmien hehku lähtee
 const PUNA = '#ff2a2a', MUSTA = '#2a2430', PALLO = {n: 18};
@@ -33,8 +35,8 @@ const PUNA = '#ff2a2a', MUSTA = '#2a2430', PALLO = {n: 18};
 const tukka = (k, v, r = .8, y = .84, z = -.17) => k.p(r, v, 0, y, z, {...PALLO, t: 'tussi'});
 function paa(k, A) {
   k.p(.76, A.iho, 0, .7, 0, PALLO);
-  for (const s of [-1, 1]) { k.p(.19, '#ffffff', s * SILMAT.x, .74, .62, {n: 12}); k.b(.18, .2, .1, PUNA, s * SILMAT.x, .74, .76, {t: 'valo'}); k.b(.4, .1, .14, A.viikset ? A.tv : MUSTA, s * .28, 1.08, .6, {rz: s * .2}); if (A.lasit) k.o(.24, .035, MUSTA, s * .28, .74, .82); k.p(.14, A.iho, s * .76, .66, 0, {n: 8}); }
-  k.p(.13, A.iho, 0, .54, .78, {n: 10}); if (A.viikset) k.b(.66, .14, .14, A.tv, 0, .33, .72); else k.b(.36, .07, .08, MUSTA, 0, .3, .68);
+  for (const s of [-1, 1]) { k.p(.19, '#ffffff', s * SILMAT.x, .74, .62, {n: 12}); k.b(.18, .2, .1, A.koti ? MUSTA : PUNA, s * SILMAT.x, .74, .76, A.koti ? {} : {t: 'valo'}); k.b(.4, A.vihainen ? .15 : .1, .14, A.viikset ? A.tv : MUSTA, s * .28, A.koti && !A.vihainen ? 1.14 : 1.04, .6, {rz: s * (A.vihainen ? .5 : A.koti ? -.12 : .2)}); if (A.lasit) k.o(.24, .035, MUSTA, s * .28, .74, .82); k.p(.14, A.iho, s * .76, .66, 0, {n: 8}); }
+  k.p(.13, A.iho, 0, .54, .78, {n: 10}); if (A.viikset) k.b(.66, .14, .14, A.tv, 0, .33, .72); else if (A.vihainen) k.b(.4, .2, .1, '#7a1626', 0, .24, .66); else k.b(.36, .07, .08, A.koti ? '#c22b35' : MUSTA, 0, .3, .68); if (A.koti && !A.vihainen) for (const s of [-1, 1]) k.b(.09, .12, .08, A.viikset ? A.tv : '#c22b35', s * (A.viikset ? .36 : .2), .36, .69);
   const v = A.tv, t = {t: 'tussi'};
   if (A.tukka === 'kalju') { for (const s of [-1, 1]) k.p(.3, v, s * .56, .72, -.26, {n: 10, t: 'tussi'}); k.p(.5, v, 0, .62, -.42, {n: 12, t: 'tussi'}); }
   else if (A.tukka === 'nuttura') { tukka(k, v); k.p(.36, v, 0, 1.68, -.3, {n: 12, t: 'tussi'}); }
@@ -48,13 +50,13 @@ function paa(k, A) {
 }
 export const opettaja = {
   luo(A) {
-    const g = new T.Group(), runko = new T.Group(), n = A.nimi; g.add(runko);
+    const g = new T.Group(), runko = new T.Group(), n = A.avain || A.nimi; g.add(runko);
     const jalka = s => { const q = kopioi('oj' + n + s, k => { k.b(.42, 1.36, .44, A.housut, 0, -1.36, 0, {t: 'tussi'}); k.b(.48, .22, .74, MUSTA, 0, -1.42, .12); }); q.position.set(s * .27, 1.42, 0); return q; }, vj = jalka(-1), oj = jalka(1);
     const keho = kopioi('ov' + n, k => { k.b(1.3, 1.66, .8, A.takki, 0, 1.3, 0, {t: 'tussi', k: .9}); if (A.hame) k.b(1.36, .84, .94, A.housut, 0, .72, 0, {t: 'tussi', k: .84}); else k.b(1.32, .4, .84, A.takki, 0, 1.06, 0, {t: 'tussi'}); k.b(.4, .5, .1, '#f2efe6', 0, 2.42, .37); if (A.solmio) k.b(.2, .9, .1, A.solmio, 0, 1.86, .43); for (const y of [1.5, 1.85]) k.b(.1, .1, .08, '#d8b23a', .3, y, .4); if (A.viitta) { k.b(1.7, 2.3, .16, A.viitta, 0, .6, -.5, {t: 'tussi', k: .8}); for (const s of [-1, 1]) k.b(.3, .7, .5, A.viitta, s * .46, 2.75, -.15, {rz: s * .3}); } });
     const p = kopioi('op' + n, k => paa(k, A)); p.position.y = 3.02;
     const kasi = s => { const q = kopioi('ok' + n + s, k => { k.b(.36, 1.12, .38, A.takki, 0, -1.02, 0, {t: 'tussi'}); k.b(.32, .34, .34, A.iho, 0, -1.34, 0); }); q.position.set(s * .8, 2.8, 0); return q; }, va = kasi(-1), oi = kasi(1);
     const keppi = kopioi('keppi', k => { k.b(.13, 2.7, .13, '#c98a3c', 0, -.3, 0); k.b(.2, .3, .2, '#e4283c', 0, 2.3, 0); k.b(.19, .4, .19, '#5a3318', 0, -.35, 0); });
-    runko.add(vj, oj, keho, p, va, oi, keppi); return Object.assign(g, {runko, vj, oj, keho, paa: p, va, oi, keppi, palloY: 4.6});
+    keppi.visible = !A.koti; runko.add(vj, oj, keho, p, va, oi, keppi); return Object.assign(g, {runko, vj, oj, keho, paa: p, va, oi, keppi, palloY: 4.6});
   },
   liikuta(h, i) {
     let y = 0, vino = 0, ny = 0, a = 0, b = 0, sa = .1, sb = -.1, j = 0, pv = 0, pz = 0; const K = h.keppi; K.rotation.set(0, 0, 0);

@@ -121,7 +121,7 @@ function rumpu(c, ulos, kohina, laji, t, vol) {
   const g = c.createGain(); g.connect(ulos); if (laji === 'basso') { const o = c.createOscillator(); o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(48, t + .11); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + .2); o.connect(g); o.start(t); o.stop(t + .22); return; }
   const s = c.createBufferSource(), f = c.createBiquadFilter(), d = laji === 'taputus' ? .13 : .045; s.buffer = kohina; f.type = 'bandpass'; f.frequency.value = laji === 'taputus' ? 1400 : 4200; f.Q.value = laji === 'taputus' ? 1.1 : .8; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + d); s.connect(f).connect(g); s.start(t, Math.random() * 2); s.stop(t + d + .02);
 }
-const tahti = (nimi, nopea) => 30 / (nimi === 'koti' ? 104 : nopea ? 148 : 124); // yhden kahdeksasosan kesto
+const tahti = (nimi, nopea) => 30 / (nimi === 'koti' && !nopea ? 104 : nopea ? 148 : 124); // yhden kahdeksasosan kesto
 export function bandi(c, ulos, kohina, nimi, askel, t, e) { // soittaa yhden kahdeksasosan. e = sen kesto
   let k = 0, a = askel % ASKELIA.reduce((x, y) => x + y); while (a >= ASKELIA[k]) a -= ASKELIA[k++]; const O = OSAT[KULKU[k]], i = a % 8, S = SOINTU[O.s[a >> 3]], koti = nimi === 'koti'; if (i % 2) t += e * .16; // svengi
   if (i % 4 === 0) rumpu(c, ulos, kohina, 'basso', t, .24); if (i % 4 === 2 && !koti) rumpu(c, ulos, kohina, 'taputus', t, .42); rumpu(c, ulos, kohina, 'helistin', t, i % 2 ? .16 : .09);

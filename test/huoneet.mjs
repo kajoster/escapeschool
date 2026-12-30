@@ -14,7 +14,7 @@ for (let pv = 0; pv < 4; pv++) for (let i = 0; i <= VIIMEINEN; i++) { // päivä
   for (let n = 0; n < N; n++) { kuvat.push(M.opet.map(o => ({x: o.x, z: o.z, r: o.r, d: o.d, id: 1}))); for (let k = 0; k < 10; k++) P.askel(M, DT / 10); }
   const muisti = new Map(), nahty = (n, c, r, ky, sw) => { const a = ((n * h + r) * w + c) * 4 + (ky ? 1 : 0) + (sw ? 2 : 0); let v = muisti.get(a); if (v === undefined) { const S = {sw}, p = {x: T.X(c), z: T.Z(r), y: 0, kyyry: ky}; v = (kuvat[Math.min(n, N - 1)]).some(o => Math.hypot(o.x - p.x, o.z - p.z) < 2.6 || P.nakee({T, S, esineet: []}, o, p) > 0); muisti.set(a, v); } return v; };
   const turva = (n, c, r, ky, sw) => !nahty(Math.max(0, n - 1), c, r, ky, sw) && !nahty(n, c, r, ky, sw) && !nahty(n + 1, c, r, ky, sw);
-  const kaikki = (1 << T.avaimet.length) - 1, alku = T.tuolit[0], ota = (c, r, m) => { T.avaimet.forEach((a, k) => { if (a.c === c && a.r === r) m |= 1 << k; }); return m; }, avain = (c, r, m, sw) => (((m << 1) + sw) * h + r) * w + c;
+  const kaikki = (1 << T.avaimet.length) - 1, alku = T.tuolit[0], ota = (c, r, m) => { T.avaimet.forEach((a, k) => { if (a.laji ? Math.hypot(a.c - c, a.r - r) <= 1 : a.c === c && a.r === r) m |= 1 << k; /* aamupala ja reppu yltävät viereiseen ruutuun */ }); return m; }, avain = (c, r, m, sw) => (((m << 1) + sw) * h + r) * w + c;
   let nyt = Array.from({length: N + 3}, () => new Map()); nyt[0].set(avain(alku.c, alku.r, 0, 0), [alku.c, alku.r, 0, 0]);
   haku: for (let n = 0; n < N; n++) for (const [, [c, r, m, sw]] of nyt[n]) {
     if (m === kaikki && c === T.ovi.c && r === T.ovi.r) { paras = n * DT; break haku; }

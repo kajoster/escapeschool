@@ -2,24 +2,31 @@
 //   .  lattia            d  pulpetti (matala: sen taakse voi kyyristyä ja sen päälle voi hypätä)
 //   s  hylly (korkea)    L  pukukaappi, jonka sisään voi piiloutua
 //   #  väliseinä         g  portti, jonka kytkin w avaa
+//   D  opettajanpöytä, kotona ruokapöytä    o  keittiön tiski (matala)    f  jääkaappi (korkea)
 //   P  oma tuoli         k  avain        c  kolikko        q  nariseva kohta (hiljaa vain kyyryssä)
 // ulos: ovi seinässä, ['z', sarake] = taulun seinä, ['x', rivi] = ikkunaseinä.
 // opet: laji 'luokka' = seisoo taulun edessä: s = [kirjoittaa taululle, katsoo luokkaa] sekunteina, kaari = kuinka laajalti katsoo
 //       laji 'kierto' = kulkee reittiä [sarake, rivi, tauko, suunta], laji 'vartio' = kääntyilee paikallaan suunnasta toiseen (kk, s)
+//       laji 'vanhempi' = äiti tai isä kotona: odottaa s sekuntia ja juoksee sitten lähimmän lapsen perään
 //       n = näkee näin kauas, a = näkökulman puolikas, v = kävely, j = juoksu (pelaaja juoksee 9)
 // Kun muutat huonetta, aja node test/huoneet.mjs: se todistaa, että huoneesta pääsee pois ilman mitään varusteita ja kenenkään näkemättä.
 const A = 0, O = Math.PI / 2, Y = Math.PI, V = -Math.PI / 2; // suunnat: alas (kohti pulpetteja), oikealle, ylös (taulua kohti), vasemmalle
 export const TASOT = [
   {id: 'morning', nimi: 'Good morning!', aamu: 1, tyyli: 'koti', kartta: [
-    'ss..#......s',
-    'P...#.dd....',
-    'P...#.dd.c..',
-    'P.c.#.......',
-    '....#.......',
-    '..........c.',
-    'd...#..ss...',
-    'd...#.....c.'], ulos: ['z', 9], esineet: [['muro', 8, 2], ['reppu', 3, 7]], opet: [],
-    alku: ['Beep beep! Wake up, it is a school day!', 'Eat your breakfast, grab your backpack and go to school.'], vihje: 'Eat breakfast and grab your backpack!'},
+    'ss..#foooo..#...',
+    'P...#.......#...',
+    'P......DD.....s.',
+    'P.c.#..DD.c.#...',
+    '....#.......#.c.',
+    '##.####..####...',
+    '................',
+    'c...#....c..#..s',
+    'd.....dd.....c..',
+    'd...#.......#..s',
+    'dd..#ss...ss#...'], ulos: ['z', 14], esineet: [['muro', 7, 2], ['reppu', 14, 5]],
+    // Äiti ja isä odottavat s sekuntia. Sitten he suuttuvat ja juoksevat perään nopeudella j.
+    opet: [{k: 19, laji: 'vanhempi', c: 9, r: 1, s: 10, kk: [A], v: 3.4, j: 8.3}, {k: 20, laji: 'vanhempi', c: 8, r: 9, s: 10, kk: [A], v: 3.4, j: 7.9}],
+    alku: ['Good morning, Sweetie! Your breakfast is on the table.', 'Now you need to go to school. You have 10 seconds!'], vihje: 'Eat breakfast, grab your backpack and run to the EXIT!'},
 
   {id: 'detention', nimi: 'Detention', tyyli: 'luokka', pimeys: .08, kartta: [
     '............',
@@ -181,6 +188,6 @@ export const TASOT = [
     alku: ['So. You came all this way. I am the PRINCIPAL. This school has never lost a pupil.'], vihje: 'The last room! Find the keys and run home!'},
 
   {id: 'home', nimi: 'Home!', koti: 1, tyyli: 'koti', kartta: [
-    'ss..#......s', 'd...#.dd....', '....#.dd....', 'd...#.......', '....#.......', '.....P.P.P..', 'd...#..ss...', 'd...#.......'], ulos: ['z', 9], opet: [], alku: ['You made it! No more detention... until tomorrow.'], vihje: 'You escaped the school!'}
+    'ss..#foo...s', 'd...#.DD....', '....#.DD....', 'd...#.......', '....#.......', '.....P.P.P..', 'd...#..ss...', 'd...#.......'], ulos: ['z', 9], opet: [{k: 19, laji: 'vanhempi', c: 8, r: 3, s: 99, kk: [A], v: 3, j: 8}, {k: 20, laji: 'vanhempi', c: 10, r: 3, s: 99, kk: [A], v: 3, j: 8}], alku: ['Welcome home, Sweetie! You made it! No more detention... until tomorrow.'], vihje: 'You escaped the school!'}
 ];
 export const VIIMEINEN = TASOT.length - 2, KOTI = TASOT.length - 1; // viimeinen huone ja loppukohtaus

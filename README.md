@@ -5,6 +5,7 @@ Isometrinen 3D-palikkapeli, jossa karataan jälki-istunnosta. Peli on englanniks
 Pelaa: https://pierupojat.fi/escapeschool/
 
 - **Tarina:** heräät, syöt aamupalan ja menet kouluun, ja joudut jälki-istuntoon. Kymmenen huonetta, joka huone vaikeampi. Etsi avaimet ja mene vihreästä ovesta. Lopuksi pääset kotiin, ja seuraavana koulupäivänä opettajat ovat nopeampia.
+- **Aamu kotona:** äiti ja isä pyytävät lähtemään kouluun. Jos et ole ulkona 10 sekunnissa, he suuttuvat ja juoksevat perään. Kiinni jäänyt pääsee takaisin sänkyyn ja yrittää uudelleen, eikä se vie yritystä.
 - **Opettajat:** punaiset silmät ja karttakeppi, jota he napauttavat omaan kämmeneensä. Punainen keila näyttää, mihin opettaja näkee. Väkivaltaa ei ole: kiinni jääneen opettaja taluttaa takaisin tuoliin, ja huone alkaa alusta.
 - **Yritykset:** joka huoneeseen on 10 yritystä. Kun ne loppuvat, on taas aamu ja peli alkaa alusta. Kolikot ja varusteet säilyvät.
 - **Kauppa:** kolikoilla saa varusteita (Speed Shoes, TURBO Speed Shoes, Sneaky Socks, Can of Beans, Key Magnet) ja kertakäyttöisiä apuvälineitä (lennokki, donitsi, herätyskello, hajupilvi, pahvilaatikko, kulkulupa). Jokaisen huoneen voi läpäistä ilman niitä.
@@ -30,5 +31,6 @@ Sama tapa kuin Juhlapelissä: yksi laite on isäntä ja muut yhdistävät siihen
 ## Testit
 
 - `node test/huoneet.mjs` todistaa, että jokaisesta huoneesta pääsee pois ilman apuvälineitä ja kenenkään näkemättä. Aja aina, kun muutat huonetta.
+- `node test/koti.mjs` todistaa, että kotoa ehtii ulos ilman varusteita.
 - `node test/botit.mjs` ajaa tekoälykavereita joka huoneessa.
 - `node test/selain.js` pelaa oikeaa peliä selaimessa, myös moninpeliä (ohje tiedoston alussa).

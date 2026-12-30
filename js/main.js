@@ -52,7 +52,7 @@ const pelaajaArkki = p => { const A = ASUT[p.c]; return joukko(`p${p.c}|${p.k}|$
 let taso = null; // {T: kartta, g: näyttämö, valot}
 function vaihda(l) {
   if (taso) { kohtaus.remove(taso.g); purku(taso.g); for (const q of arkit.values()) q.j.pois(); arkit.clear(); kaytossa.clear(); } N.tyhjaa(); H.tyhjenna();
-  const K = P.lueTaso(l), h = rakenna(K); taso = {T: K, t: K.t, g: h.o, valot: h.valot, X: h.X, Z: h.Z}; kohtaus.add(h.o); for (const q of [mina, ...pelaajat.values()]) q.arkki = null; for (const d of K.t.opet) openArkki(d.k); valaistus(); koko(); keilat.forEach(k => { k.g.visible = false; });
+  const K = P.lueTaso(l), h = rakenna(K); taso = {T: K, t: K.t, g: h.o, valot: h.valot, X: h.X, Z: h.Z}; kohtaus.add(h.o); for (const q of [mina, ...pelaajat.values()]) q.arkki = null; for (const d of K.t.opet) { openArkki(d.k); if (d.laji === 'vanhempi') openArkki(d.k + 2); } valaistus(); koko(); keilat.forEach(k => { k.g.visible = false; });
 }
 function valaistus() { // valot ovat päällä: joka huone on valoisa, kellari vain vähän hämärämpi
   const t = taso.t, koti = t.aamu || t.koti, pim = t.pimeys || 0; aurinko.color.set(koti ? '#ffe2b0' : '#fff0d8'); aurinko.intensity = 2.4; taivasvalo.color.set(koti ? '#fff4e0' : '#f6f8ff'); taivasvalo.groundColor.set(koti ? '#c09a78' : '#b0a090'); taivasvalo.intensity = 1.5;
@@ -79,13 +79,15 @@ const kerrat = new Map(), M = { // tätä säännöt käyttävät
   botinPieru(b) { b.pn++; puhallus(b, .7); pierunMelu(b); },
   get T() { return taso.T; }, get S() { return W.s; }, P: [], opet: [], esineet: [], tarkka: 1, vauhti: 1, viesti, muuttui() { tahraa = true; }, uusiId: () => seurId++,
   saako(k, s) { if ((kerrat.get(k) || 0) > aika) return false; kerrat.set(k, aika + s); return true; }, poistaEsine(e) { const i = M.esineet.indexOf(e); if (i >= 0) M.esineet.splice(i, 1); },
-  palasi(p) { // opettaja toi oppilaan tuoliin: yritys on käytetty ja huone alkaa alusta
+  palasi(p) { if (taso.t.aamu) { viesti('luokkaan', p.id, W.y); tahraa = true; if (net.mode === 'solo') { W.s = {...P.uusiS(taso.T), c: W.s.c}; M.opet = P.uudetOpet(taso.T, M.uusiId); kotiT = aikaN; } else { W.s.k = W.s.k.map(k => k === p.id ? -1 : k); W.s.ov = W.s.k.every(k => k >= 0) ? 1 : 0; } return; }
+    // opettaja toi oppilaan tuoliin: yritys on käytetty ja huone alkaa alusta
     if (p.bot) { B.tuoliin(taso.T, p, 2); viesti('luokkaan', p.id, W.y); return; } W.y++; tahraa = true; viesti('luokkaan', p.id, W.y); if (W.y >= raja()) { W.ph = 'alusta'; W.tl = 5.5; viesti('alusta'); return; }
     if (net.mode === 'solo') { W.s = {...P.uusiS(taso.T), c: W.s.c}; M.opet = P.uudetOpet(taso.T, M.uusiId); M.esineet = []; for (const b of botit()) B.huoneAlkaa(taso.T, b); } else { W.s.k = W.s.k.map(k => k === p.id ? -1 : k); W.s.ov = W.s.k.every(k => k >= 0) ? 1 : 0; }
   }
 };
+let kotiT = 0;
 function kierros() { // huone alkaa kaikilla laitteilla
-  kerrat.clear(); if (isanta()) { M.opet = P.uudetOpet(taso.T, M.uusiId); M.esineet = []; const d = Math.min(3, W.pv); M.tarkka = 1 + d * .15; M.vauhti = 1 + d * .06; tahraa = true; M.vaara = null; for (const q of pelaajat.values()) { q.kiinni = 0; q.suoja = 3; if (q.bot) B.huoneAlkaa(taso.T, q); } apuun = 0; } oliot = [];
+  kotiT = aikaN;   kerrat.clear(); if (isanta()) { M.opet = P.uudetOpet(taso.T, M.uusiId); M.esineet = []; const d = Math.min(3, W.pv); M.tarkka = 1 + d * .15; M.vauhti = 1 + d * .06; tahraa = true; M.vaara = null; for (const q of pelaajat.values()) { q.kiinni = 0; q.suoja = 3; if (q.bot) B.huoneAlkaa(taso.T, q); } apuun = 0; } oliot = [];
   tuoliin(); mina.ulkona = 0; Object.assign(mina, {lataus: 4, piilo: 0, laatikko: 0}); vihjeNyt = taso.t.vihje; vihjeT = 14; hudAvain = ''; setTune(taso.t.aamu || taso.t.koti ? 'koti' : 'koulu', false);
   if (isanta() && net.mode !== 'guest' && tila === 'peli' && W.l !== KOTI) { Object.assign(muisti, {l: W.l, pv: W.pv, y: W.y}); talleta(); }
   if (tila === 'peli') { alkupuhe(); if (W.l === KOTI) kotona(); }
@@ -119,9 +121,10 @@ function uusiHuone(l, pv, y = 0) { W = uusiMaailma(l, pv, y); vaihda(l); kierros
 const kuuluu = (x, z, m = 30) => rajaa(1.1 - hyp(x - mina.x, z - mina.z) / m, 0, 1), kuka = id => kaikki().find(p => p.id === id), nimi = id => id === oma() ? 'You' : kuka(id)?.p?.n || 'A friend', openNimi = id => { const o = oliot.find(o => o.id === id); return o && taso.t.opet[o.l] ? OPET[taso.t.opet[o.l].k].nimi : 'The teacher'; };
 const TAP = {
   sano: (id, i) => { const p = kuka(id); if (p && B.SANAT[i]) { p.sanoo = {i, t: aikaN}; if (hyp(p.x - mina.x, p.z - mina.z) < 24) sfx.pling(); } },
+  puhui: (o, i) => { const q = oliot.find(q => q.id === o); if (q && P.PUHEET[i]) { q.sanoo = {i, t: aikaN}; sfx.pling(); } }, suuttui: () => { sfx.huomasi(); tarise(.3); ilmoita('RUN TO THE EXIT!', 1500); vihjeNyt = 'Mom and Dad are angry! Run to the EXIT!'; vihjeT = 8; },
   huomasi: (o, id) => { if (kuka(id)?.p?.b) return; sfx.huomasi(); if (id === oma()) { ilmoita('RUN!', 900); tarise(.3); } },
-  nappi: (id, o) => { if (kuka(id)?.p?.b) return; sfx.kiinni(); if (id !== oma()) { ilmoita(`${nimi(id)} got caught!\nTouch them to help!`, 1800); return; } mina.kiinni = o; mina.piilo = mina.kyyry = mina.laatikko = 0; mina.kiinniT = 0; irti(); if (muisti.valineet.passi > 0) { muisti.valineet.passi--; talleta(); piirraValineet(); komento('passi'); return; } ilmoita(`${openNimi(o)} got you!\nBack to your chair…`, 2200); },
-  luokkaan: (id, y) => { if (id !== oma()) return; tuoliin(); sfx.tumps(); H.pollahdys(mina.x, .4, mina.z, '#cfd3e6', 14, 4); const n = raja() - y; if (n > 0) ilmoita(`Try again!\n${n} ${n === 1 ? 'try' : 'tries'} left`, 1700); if (isanta()) { muisti.y = y; talleta(); } },
+  nappi: (id, o) => { if (kuka(id)?.p?.b) return; sfx.kiinni(); if (id !== oma()) { ilmoita(`${nimi(id)} got caught!\nTouch them to help!`, 1800); return; } mina.kiinni = o; mina.piilo = mina.kyyry = mina.laatikko = 0; mina.kiinniT = 0; irti(); if (muisti.valineet.passi > 0 && !taso.t.aamu) { muisti.valineet.passi--; talleta(); piirraValineet(); komento('passi'); return; } ilmoita(`${openNimi(o)} got you!\nBack to ${taso.t.aamu ? 'bed' : 'your chair'}…`, 2200); },
+  luokkaan: (id, y) => { if (id !== oma()) return; tuoliin(); sfx.tumps(); H.pollahdys(mina.x, .4, mina.z, '#cfd3e6', 14, 4); if (taso.t.aamu) { ilmoita('Back in bed!\nBe faster this time!', 1700); return; } const n = raja() - y; if (n > 0) ilmoita(`Try again!\n${n} ${n === 1 ? 'try' : 'tries'} left`, 1700); if (isanta()) { muisti.y = y; talleta(); } },
   pelasti: (id, a) => { sfx.vapaa(); const p = kuka(id); if (p) H.konfetti(p.x, 2, p.z, ['#ffd21f', '#3fae3a', '#fff'], 40); if (id === oma()) { mina.kiinni = 0; mina.suoja = 3; } ilmoita(id === oma() ? `${nimi(a)} saved you! RUN!` : `${nimi(a)} saved ${nimi(id)}!`, 1700); },
   passi: id => { sfx.vapaa(); if (id === oma()) { mina.kiinni = 0; mina.suoja = 3; ilmoita('HALL PASS!\nThe teacher must let you go.', 1900); } },
   avain: (i, id) => { sfx.avain(); const a = taso.T.avaimet[i]; if (!a) return; if (a.laji === 'muro') sfx.nam(); salama(a.x, a.z, '#ffc928', 1.6, 10); H.poks(a.x, 1.4, a.z, '#ffd21f', 24); const n = W.s.k.filter(k => k < 0).length - (isanta() ? 0 : 1); if (n > 0) ilmoita(a.laji === 'muro' ? 'Yum! Now grab your backpack.' : a.laji ? 'Backpack ready!' : `${n} more ${n === 1 ? 'key' : 'keys'}!`, 1300); },
@@ -261,7 +264,7 @@ let ilmAjastin; function ilmoita(t, ms = 1500) { const i = $('ilmoitus'); i.text
 const aikaNyt = () => nyt() / 1000;
 function puhu(rivit) { const o = taso.t.opet[0]; puhe = {rivit, i: 0, este: net.mode === 'solo', t: aikaNyt()}; $('pNimi').textContent = o ? OPET[o.k].nimi : muisti.nimi; try { $('pKuva').replaceChildren(muotokuva(piirturi, o ? openArkki(o.k).a : pelaajaArkki(siisti(profiili())).a)); } catch { $('pKuva').replaceChildren(); } $('puhe').hidden = false; document.body.classList.toggle('puhuu', puhe.este); piirraPuhe(); }
 const alkupuhe = () => puhu(taso.t.alku);
-function piirraPuhe() { $('pTeksti').textContent = puhe.rivit[puhe.i]; puhe.t = aikaNyt(); if (taso.t.opet.length) sfx.kepi(); else sfx.pling(); }
+function piirraPuhe() { $('pTeksti').textContent = puhe.rivit[puhe.i]; puhe.t = aikaNyt(); if (taso.t.opet.length && !taso.t.aamu && !taso.t.koti) sfx.kepi(); else sfx.pling(); }
 function seuraavaRivi() { if (!puhe || aikaNyt() - puhe.t < .25) return; if (++puhe.i >= puhe.rivit.length) lopetaPuhe(); else piirraPuhe(); }
 function lopetaPuhe() { puhe = null; $('puhe').hidden = true; document.body.classList.remove('puhuu'); }
 $('puhe').onclick = seuraavaRivi;
@@ -306,9 +309,10 @@ let hudAvain = '', vihjeNyt = '', vihjeT = 0, vihjeOli = null, napTeksti = '';
 function hud() {
   if (!W || !taso || !mina.p) return; const S = W.s, on_ = S.k.filter(k => k >= 0).length, n = S.k.length, v = mina.piilo ? 'You are hiding. Move or press the button to come out.' : vihjeT > 0 ? vihjeNyt : ''; if (v !== vihjeOli) { vihjeOli = v; $('vihje').textContent = v; }
   const s = W.ph === 'koti' ? 'DANCE' : mina.piilo ? 'OUT' : kaapilla() ? 'HIDE' : mina.kyyry ? 'STAND' : 'DUCK'; if (s !== napTeksti) { napTeksti = s; $('teko').textContent = s; } $('anna').hidden = !(valittu() && lahikaveri());
-  const l = kaikki().map(p => [p.p?.n, p.p?.c, S.o.includes(p.id) ? 'OUT' : p.kiinni ? 'CAUGHT' : S.k.filter(k => k === p.id).length || '']), k = JSON.stringify([W.l, W.pv, on_, S.ov, W.y, l]); if (k === hudAvain) return; hudAvain = k;
+  const aamu = taso.t.aamu ? Math.max(0, Math.ceil(isanta() ? Math.min(...M.opet.map(o => o.tila === 'j' ? 0 : o.odota ?? 10)) : 10 - (aikaN - kotiT))) : null;
+  const l = kaikki().map(p => [p.p?.n, p.p?.c, S.o.includes(p.id) ? 'OUT' : p.kiinni ? 'CAUGHT' : S.k.filter(k => k === p.id).length || '']), k = JSON.stringify([aamu, W.l, W.pv, on_, S.ov, W.y, l]); if (k === hudAvain) return; hudAvain = k;
   $('mNimi').textContent = taso.t.aamu || taso.t.koti ? taso.t.nimi : `Room ${W.l} · ${taso.t.nimi}${W.pv ? ` · Day ${W.pv + 1}` : ''}`; $('mPalkki').hidden = !n; $('mPalkki').firstChild.style.width = `${n ? on_ / n * 100 : 0}%`; $('mPalkki').classList.toggle('auki', !!S.ov); $('mLuku').textContent = S.ov ? 'DOOR OPEN!' : taso.t.aamu ? `Ready ${on_}/${n}` : `KEYS ${on_}/${n}`; $('mPalkki').setAttribute('aria-valuenow', on_); $('mPalkki').setAttribute('aria-valuemax', n);
-  const y = raja() - W.y; $('yritykset').hidden = !taso.t.opet.length; $('yritykset').textContent = `${y} ${y === 1 ? 'try' : 'tries'} left`; $('yritykset').classList.toggle('vahan', y <= 3);
+  const y = raja() - W.y; $('yritykset').hidden = !taso.t.opet.length || !!taso.t.koti; $('yritykset').textContent = aamu === null ? `${y} ${y === 1 ? 'try' : 'tries'} left` : aamu ? `${aamu} s to leave` : 'RUN!'; $('yritykset').classList.toggle('vahan', aamu === null ? y <= 3 : aamu <= 3);
   $('pisteet').hidden = l.length < 2; $('pisteet').replaceChildren(...l.map(([p, c, t]) => { const e = el('li', {}, el('span', {textContent: p}), el('b', {textContent: typeof t === 'number' ? '🔑'.repeat(t) : t})); e.style.setProperty('--c', ASUT[c || 0].paa); return e; }));
 }
 function piirraAlku() { $('pelaa').textContent = muisti.l ? 'CONTINUE' : 'PLAY!'; $('uusi').hidden = !(muisti.l || muisti.pv); $('alkuTieto').replaceChildren(el('b', {textContent: muisti.l ? `Room ${muisti.l}: ${TASOT[muisti.l].nimi}` : 'Can you escape detention?'}), muisti.l ? `${P.YRITYKSIA - muisti.y} tries left${muisti.pv ? `, day ${muisti.pv + 1}` : ''}` : 'Find the keys. Duck. Do not get caught.'); $('kolikot').textContent = muisti.kolikot; }
@@ -375,8 +379,13 @@ function piirra(dt, raaka = dt) {
   piirturi.info.reset(); kuvaa(piirturi, kohtaus, kamera, innerHeight * piirturi.getPixelRatio());
 }
 const NAPAUTUS = .13;
+function piirraVanhempi(q, s, d) {
+  const f = s.f & 7, t = aikaN + q.id * .31, liikkuu = f === P.KAVELEE || f === P.VIE; openArkki(d.k + (f === P.JAHTAA ? 2 : 0)).j.lisaa(s.x, 0, s.z, s.r, f === P.JAHTAA ? 16 + (t / .075 | 0) % 6 : liikkuu ? 2 + (t / .1 | 0) % 6 : f === P.HAMILLAAN ? 15 : (t * 1.5 | 0) % 2, 1, 0, 1.05);
+  if (tila !== 'peli') return 0; N.lappu('vn' + q.id, OPET[d.k].nimi, s.x, 5.5, s.z, '#ffe0f0', .85, .95); if (q.sanoo) { const u = aikaN - q.sanoo.t; if (u > 3) q.sanoo = null; else N.lappu('vs' + q.id, P.PUHEET[q.sanoo.i], s.x, 6.6 + Math.min(1, u * 6) * .3, s.z, f === P.JAHTAA ? '#ff5a4a' : '#ffd21f', 1.05, 1); }
+  if (f === P.JAHTAA) { N.lappu('vm' + q.id, '!', s.x, 8.2 + Math.sin(aikaN * 9) * .15, s.z, '#ff2a3a', 1.8); if (R() < .3) H.hiukka(s.x + (R() - .5), 4.6, s.z + (R() - .5), 0, 1.6, 0, '#ffffff', .4, .5, {g: 0, k: 1, kasva: .5}); return 1.2; } return 0;
+}
 function piirraOpe(q, s) { // palauttaa vaaran: 0–1 kuinka lähellä, yli 1 kun jahtaa
-  const d = taso.t.opet[q.l]; if (!d) return 0; const A = OPET[d.k], f = s.f & 7, ep = (s.f >> 3 & 7) / 7, varo = s.f >> 6 & 1, t = aikaN + q.id * .31, L = hyp(s.x - mina.x, s.z - mina.z), peli = tila === 'peli'; let as = 0;
+  const d = taso.t.opet[q.l]; if (!d) return 0; if (d.laji === 'vanhempi') return piirraVanhempi(q, s, d); const A = OPET[d.k], f = s.f & 7, ep = (s.f >> 3 & 7) / 7, varo = s.f >> 6 & 1, t = aikaN + q.id * .31, L = hyp(s.x - mina.x, s.z - mina.z), peli = tila === 'peli'; let as = 0;
   if (f === P.TYO) { const n = (t / NAPAUTUS | 0) % 6; as = 9 + n; if (n === 3 && q.lyonti !== 3) sfx.kepi(peli ? rajaa(1.15 - L / 26, 0, 1) : .5); q.lyonti = n; } else if (f === P.KAVELEE || f === P.VIE) as = 2 + (t / (f === P.VIE ? .09 : .14) | 0) % 6; else if (f === P.JAHTAA) as = 16 + (t / .085 | 0) % 6; else if (f === P.TAULU) { as = (t * 5 | 0) % 2; if (R() < .1) sfx.liitu(peli ? rajaa(1 - L / 24, 0, 1) : .4); } else if (f === P.TUTKII) as = ep > .3 ? 8 : 0; else as = 15;
   openArkki(d.k).j.lisaa(s.x, 0, s.z, s.r, as, 1, 0, 1.05);
   // punaiset silmät hehkuvat, kun kasvot näkyvät

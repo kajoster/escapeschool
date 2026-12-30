@@ -21,7 +21,7 @@ export const TASOT = [
     'd...#.....c.'], ulos: ['z', 9], esineet: [['muro', 8, 2], ['reppu', 3, 7]], opet: [],
     alku: ['Beep beep! Wake up, it is a school day!', 'Eat your breakfast, grab your backpack and go to school.'], vihje: 'Eat breakfast and grab your backpack!'},
 
-  {id: 'detention', nimi: 'Detention', tyyli: 'luokka', pimeys: .3, kartta: [
+  {id: 'detention', nimi: 'Detention', tyyli: 'luokka', pimeys: .08, kartta: [
     '............',
     '....DD......',
     '............',
@@ -34,7 +34,7 @@ export const TASOT = [
     opet: [{k: 0, laji: 'luokka', c: 6, r: 0, s: [5, 4], kaari: .35, n: 21, a: .5, v: 3.2, j: 6.6}],
     alku: ['You are LATE. Detention! Nobody leaves my classroom. NOBODY.'], vihje: 'Move when the teacher writes on the board. DUCK behind a desk when the teacher turns around!'},
 
-  {id: 'math', nimi: 'Math Class', tyyli: 'luokka', pimeys: .34, kartta: [
+  {id: 'math', nimi: 'Math Class', tyyli: 'luokka', pimeys: .08, kartta: [
     '.c...........',
     '.dd.dd.dd.dd.',
     '.............',
@@ -48,7 +48,7 @@ export const TASOT = [
     opet: [{k: 1, laji: 'kierto', reitti: [[6, 0, 2, A], [12, 0], [12, 4], [6, 4, 1.5, V], [0, 4], [0, 0]], n: 15, a: .52, v: 3.6, j: 6.9}],
     alku: ['I count my pupils every minute. If one is missing... I will FIND you.'], vihje: 'Two keys this time. Stay behind the teacher!'},
 
-  {id: 'library', nimi: 'The Library', tyyli: 'kirjasto', pimeys: .42, kartta: [
+  {id: 'library', nimi: 'The Library', tyyli: 'kirjasto', pimeys: .08, kartta: [
     '..c...........',
     '.sssss.sssss..',
     '......k.......',
@@ -63,7 +63,7 @@ export const TASOT = [
     opet: [{k: 2, laji: 'kierto', reitti: [[13, 2], [6, 2, 1, V], [0, 2], [0, 4], [13, 4]], n: 14, a: .5, v: 3.6, j: 7.1}, {k: 3, laji: 'kierto', reitti: [[0, 6, 1, O], [13, 6, 1.5, V], [13, 8], [0, 8]], n: 14, a: .5, v: 3.4, j: 7}],
     alku: ['Shhhh! I can hear a pencil drop. Even your FARTS.'], vihje: 'Teachers walk to every noise. A fart in one corner is a free pass in the other!'},
 
-  {id: 'science', nimi: 'Science Lab', tyyli: 'labra', pimeys: .42, kartta: [
+  {id: 'science', nimi: 'Science Lab', tyyli: 'labra', pimeys: .08, kartta: [
     '.............',
     '..DD.........',
     'c...q...q...k',
@@ -79,7 +79,7 @@ export const TASOT = [
     opet: [{k: 4, laji: 'luokka', c: 6, r: 0, s: [4.6, 4], kaari: .5, n: 21, a: .5, v: 3.4, j: 7.2}, {k: 5, laji: 'kierto', reitti: [[0, 4, 1, O], [12, 4, 1, V], [12, 6], [0, 6]], n: 13, a: .5, v: 3.3, j: 7.1}],
     alku: ['Do not step in the slime. It SQUEAKS. And then I know where you are.'], vihje: 'Green slime squeaks when you run. DUCK to cross it quietly.'},
 
-  {id: 'canteen', nimi: 'The Canteen', tyyli: 'ruokala', pimeys: .4, kartta: [
+  {id: 'canteen', nimi: 'The Canteen', tyyli: 'ruokala', pimeys: .08, kartta: [
     'k......c.......',
     '.dddd.dddd.ddd.',
     '...............',
@@ -95,7 +95,7 @@ export const TASOT = [
     opet: [{k: 6, laji: 'kierto', reitti: [[0, 2], [14, 2, 1, V], [14, 4], [0, 4, 1, O]], n: 14, a: .5, v: 3.9, j: 7.3}, {k: 7, laji: 'kierto', reitti: [[14, 6, 1, V], [0, 6, 1, O], [0, 8], [14, 8]], n: 14, a: .5, v: 3.9, j: 7.3}],
     alku: ['Today we have cabbage soup. Tomorrow: cabbage soup. FOREVER.'], vihje: 'Three keys and two teachers. Watch both red cones!'},
 
-  {id: 'music', nimi: 'Music Room', tyyli: 'musiikki', pimeys: .46, kartta: [
+  {id: 'music', nimi: 'Music Room', tyyli: 'musiikki', pimeys: .08, kartta: [
     '..............',
     '......DD....k.',
     '.q..........q.',
@@ -111,7 +111,7 @@ export const TASOT = [
     opet: [{k: 8, laji: 'luokka', c: 7, r: 0, s: [4.2, 4], kaari: .6, n: 20, a: .5, v: 3.6, j: 7.5}, {k: 9, laji: 'kierto', reitti: [[0, 6], [13, 6, 1.2, V], [13, 4], [0, 4, 1.2, O]], n: 14, a: .52, v: 3.8, j: 7.5}],
     alku: ['Tap. Tap. Tap. Do you hear my pointer? It is counting YOUR steps.'], vihje: 'Listen to the tapping. When it stops, the teacher is on the move.'},
 
-  {id: 'art', nimi: 'Art Room', tyyli: 'kuvis', pimeys: .46, kartta: [
+  {id: 'art', nimi: 'Art Room', tyyli: 'kuvis', pimeys: .08, kartta: [
     '......#.......',
     '.k....g...c...',
     '......#.......',
@@ -127,7 +127,7 @@ export const TASOT = [
     opet: [{k: 10, laji: 'kierto', reitti: [[7, 0, 1, A], [13, 0], [13, 4], [7, 4, 1, A], [7, 2]], n: 14, a: .52, v: 3.8, j: 7.7}, {k: 11, laji: 'kierto', reitti: [[0, 4, 1, A], [5, 4], [5, 6, 1, A], [0, 6]], n: 13, a: .52, v: 3.4, j: 7.6}, {k: 0, laji: 'vartio', c: 13, r: 8, kk: [V, A, V, Y], s: 2.6, n: 15, a: .45, v: 3.6, j: 7.6}],
     alku: ['A masterpiece needs a frame. YOU need a locked gate.'], vihje: 'Step on the yellow switch to open the gates.'},
 
-  {id: 'gym', nimi: 'The Gym', tyyli: 'sali', pimeys: .4, kartta: [
+  {id: 'gym', nimi: 'The Gym', tyyli: 'sali', pimeys: .08, kartta: [
     'k......c......k',
     '..d..d...d..d..',
     '...............',
@@ -145,7 +145,7 @@ export const TASOT = [
     opet: [{k: 12, laji: 'kierto', reitti: [[0, 2], [14, 2, .8, V], [14, 6], [0, 6, .8, O]], n: 15, a: .5, v: 4.6, j: 8}, {k: 13, laji: 'kierto', reitti: [[14, 8], [0, 8, .8, O], [0, 4], [14, 4, .8, V]], n: 15, a: .5, v: 4.6, j: 8}],
     alku: ['Faster! FASTER! Oh, you want to run? I am the FASTEST teacher in the school.'], vihje: 'Coaches are fast. Use the boxes and jump over them!'},
 
-  {id: 'basement', nimi: 'The Basement', tyyli: 'kellari', pimeys: .84, kartta: [
+  {id: 'basement', nimi: 'The Basement', tyyli: 'kellari', pimeys: .25, kartta: [
     '..k..#.....c..k',
     '.ss..#..ss.ss..',
     '.....#.........',
@@ -160,9 +160,9 @@ export const TASOT = [
     '.ss.ss.ss.ss.k.',
     'P.P.P.P...c....'], ulos: ['z', 7],
     opet: [{k: 14, laji: 'kierto', reitti: [[0, 6], [14, 6, 1, V], [14, 8], [0, 8, 1, O]], n: 13, a: .5, v: 3.9, j: 8}, {k: 15, laji: 'kierto', reitti: [[6, 0, 1, A], [6, 4], [14, 4], [14, 2], [10, 2, 1, V], [10, 0]], n: 13, a: .5, v: 3.7, j: 8}, {k: 5, laji: 'kierto', reitti: [[0, 0, 1, A], [4, 0], [4, 4, 1, V], [0, 4]], n: 12, a: .5, v: 3.4, j: 7.9}],
-    alku: ['Who turned off the lights? ...I did.'], vihje: 'It is dark. Follow the red eyes, and stay away from them!'},
+    alku: ['I put new light bulbs everywhere. Now I can see EVERYTHING.'], vihje: 'Three teachers! Watch their red cones and move when they walk away.'},
 
-  {id: 'principal', nimi: "The Principal's Office", tyyli: 'rehtori', pimeys: .5, kartta: [
+  {id: 'principal', nimi: "The Principal's Office", tyyli: 'rehtori', pimeys: .08, kartta: [
     '..............k.',
     '.....DDD........',
     '...d.....d..ss..',

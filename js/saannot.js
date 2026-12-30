@@ -56,7 +56,7 @@ export const pilvessa = (M, p) => M.esineet.some(e => e.l === ESINE.pilvi && hyp
 export function nakee(M, o, p) {
   if (p.kiinni || p.ulkona || p.suoja > 0 || (p.piilo && p.nahty !== o.id) || (p.laatikko && !p.liikkuu) || pilvessa(M, p)) return 0;
   const dx = p.x - o.x, dz = p.z - o.z, d = hyp(dx, dz), n = o.d.n; if (d > n) return 0; const lahella = d < 1.9; if (!lahella && Math.abs(kulma(Math.atan2(dx, dz) - o.r)) > o.d.a) return 0;
-  const kyyry = p.kyyry && !(p.y > .6); if (!esteeton(M.T, M.S, o.x, o.z, p.x, p.z, kyyry)) return 0; return (lahella ? 6 : 3.4 - 2.4 * d / n) * (kyyry ? .7 : 1);
+  const kyyry = p.kyyry && !(p.y > .6); if (!esteeton(M.T, M.S, o.x, o.z, p.x, p.z, kyyry)) return 0; return (lahella ? 6 : 3.4 - 2.4 * d / n) * (kyyry ? .7 : 1) * (p.bot ? .6 : 1);
 }
 export function melu(M, x, z, r) { let n = 0; for (const o of M.opet) if ('tmk'.includes(o.tila) && hyp(o.x - x, o.z - z) < r) { vaihda(o, 'm'); o.kx = x; o.kz = z; n++; } return n; }
 
@@ -81,8 +81,8 @@ function opettaja(M, o, dt) {
     if (e < (p.y > .6 || p.piilo ? 3.2 : 1.6) && (n || e < 1.6) && !(p.piilo && p.nahty !== o.id)) { p.kiinni = o.id; p.nahty = 0; o.kohde = p.id; vaihda(o, 'v'); const t = tuoli(T, p.id), l = reitti(T, S, o.x, o.z, t.x, t.z).length * C; o.vv = Math.max(8.5, l / 3.4); o.ep = {}; M.viesti('nappi', p.id, o.id); }
   } else if (K === 'v') { // taluttaa takaisin tuoliin
     o.nakyy = VIE; const p = M.P.find(p => p.id === o.kohde), t = tuoli(T, o.kohde); if (!p || p.kiinni !== o.id) return vaihda(o, 'h');
-    const auttaja = M.P.find(q => q !== p && !q.kiinni && !q.ulkona && !q.piilo && hyp(q.x - o.x, q.z - o.z) < 2.7); // kaveri pelastaa!
-    if (auttaja) { vapauta(M, o, p); M.viesti('pelasti', p.id, auttaja.id); return; }
+    const auttaja = M.P.find(q => q !== p && !q.kiinni && !q.ulkona && !q.piilo && !(q.bot && q.apuT > 0) && hyp(q.x - o.x, q.z - o.z) < 2.7); // kaveri pelastaa!
+    if (auttaja) { if (auttaja.bot) auttaja.apuT = 30; vapauta(M, o, p); M.viesti('pelasti', p.id, auttaja.id); return; }
     if (kulje(M, o, t.x, t.z, o.vv, dt) || o.t > 7) { p.kiinni = 0; p.suoja = 2.5; vaihda(o, 'h'); M.palasi(p); }
   } else if (K === 'm') { o.nakyy = KAVELEE; if (ep > .3) o.nakyy = TUTKII; else if (kulje(M, o, o.kx, o.kz, d.v * 1.45 * M.vauhti, dt)) vaihda(o, 'k'); }
   else if (K === 'k') { o.nakyy = TUTKII; o.r += Math.sin(o.t * 2.6) * 2.1 * dt; if (o.t > 2.6) { vaihda(o, 't'); o.vaihe = 0; o.va = 0; } }
@@ -114,10 +114,10 @@ export function askel(M, dt) {
   for (const o of M.opet) opettaja(M, o, dt); for (const e of [...M.esineet]) esine(M, e, dt);
   for (const p of M.P) {
     if (p.kiinni || p.ulkona || p.piilo) continue; const r = p.magneetti ? 5.5 : 1.7, lahi = (a, s) => hyp(a.x - p.x, a.z - p.z) < s;
-    T.avaimet.forEach((a, i) => { if (S.k[i] < 0 && lahi(a, a.laji ? 2.6 : r) && (!p.magneetti || a.laji || esteeton(T, S, p.x, p.z, a.x, a.z, 0))) { S.k[i] = p.id; M.viesti('avain', i, p.id); M.muuttui(); if (S.k.every(k => k >= 0)) { S.ov = 1; M.viesti('ovi'); } } });
-    T.kolikot.forEach((a, i) => { if (!S.c[i] && lahi(a, r)) { S.c[i] = 1; M.viesti('kolikko', i); M.muuttui(); } });
+    T.avaimet.forEach((a, i) => { if (S.k[i] < 0 && (!p.bot || p.maali === 'avain' + i) && lahi(a, a.laji ? 2.6 : r) && (!p.magneetti || a.laji || esteeton(T, S, p.x, p.z, a.x, a.z, 0))) { S.k[i] = p.id; M.viesti('avain', i, p.id); M.muuttui(); if (S.k.every(k => k >= 0)) { S.ov = 1; M.viesti('ovi'); } } });
+    T.kolikot.forEach((a, i) => { if (!S.c[i] && !p.bot && lahi(a, r)) { S.c[i] = 1; M.viesti('kolikko', i); M.muuttui(); } });
     if (!S.sw) for (const a of T.kytkimet) if (lahi(a, 1.7)) { S.sw = 1; M.viesti('kytkin', a.x, a.z); M.muuttui(); }
     if (!p.kyyry && !p.sukat && p.liikkuu && !(p.y > .3)) T.narisee.forEach((a, i) => { if (lahi(a, 1.5) && M.saako('q' + i, 1.6)) { M.viesti('narina', a.x, a.z); melu(M, a.x, a.z, 15); } });
-    if (S.ov && lahi(T.ovi, 2.1)) { p.ulkona = 1; S.o.push(p.id); M.viesti('ulos', p.id); M.muuttui(); }
+    if (S.ov && (!p.bot || p.maali === 'ovi') && lahi(T.ovi, 2.1)) { p.ulkona = 1; S.o.push(p.id); M.viesti('ulos', p.id); M.muuttui(); }
   }
 }

@@ -27,7 +27,7 @@ Peli on pelkkiä staattisia tiedostoja, eikä sitä tarvitse kääntää. Kokeil
 
 ## Moninpeli
 
-Sama tapa kuin Juhlapelissä: yksi laite on isäntä ja muut yhdistävät siihen suoraan. Oma hahmo liikkuu heti omalla laitteella, ja huoneen tila lähetetään aina kokonaisena. Kun viestit tai huoneiden kartat muuttuvat, kasvata `VERSIO`-numeroa tiedostossa `js/verkko.js`.
+Sama tapa kuin Juhlapelissä: yksi laite on isäntä ja muut yhdistävät siihen suoraan. Jos suora yhteys ei aukea, `js/vara.js` kuljettaa samat viestit salattuina julkisen viestipalvelun kautta. Oma hahmo liikkuu heti omalla laitteella, ja huoneen tila lähetetään aina kokonaisena. Kun viestit tai huoneiden kartat muuttuvat, kasvata `VERSIO`-numeroa tiedostossa `js/verkko.js`.
 
 ## Testit
 
@@ -35,4 +35,5 @@ Sama tapa kuin Juhlapelissä: yksi laite on isäntä ja muut yhdistävät siihen
 - `node test/koti.mjs` todistaa, että kotoa ehtii ulos ilman varusteita.
 - `node test/botit.mjs` ajaa tekoälykavereita joka huoneessa.
 - `node test/paivitys.js` julkaisee uuden version kesken kaiken ja katsoo, että se tulee näkyviin.
+- `node test/reitti.js` kokeilee yhdistymistä, kun suora reitti laitteiden välillä on poikki (ohje tiedoston alussa).
 - `node test/selain.js` pelaa oikeaa peliä selaimessa, myös moninpeliä (ohje tiedoston alussa).

@@ -21,16 +21,19 @@ Peli on pelkkiä staattisia tiedostoja, eikä sitä tarvitse kääntää. Kokeil
 - `js/saannot.js`: säännöt ilman grafiikkaa: opettajien aivot, näkeminen, äänet, avaimet ja apuvälineet.
 - `js/botit.js`: tekoälykaverit ilman grafiikkaa.
 - `js/kauppa.js`: kaupan tavarat ja hinnat. `js/hahmot.js`: oppilaiden ja opettajien ulkonäkö ja asennot. `js/koulu.js`: seinät, huonekalut ja esineet.
+- `js/paivitys.js`: huomaa uuden version ja lataa sen alkuvalikossa. Versionumeroita ei tarvitse muuttaa.
 - `js/main.js`: pelin kulku, ohjaus, kamera, moninpeli ja valikot.
 - Juhlapelistä kopioitu pohja: `kuvaus.js`, `spritet.js`, `palikat.js`, `valot.js`, `nayttamo.js`, `hiukkaset.js`, `aanet.js`, `verkko.js` ja `sanat.js`.
 
 ## Moninpeli
 
-Sama tapa kuin Juhlapelissä: yksi laite on isäntä ja muut yhdistävät siihen suoraan. Oma hahmo liikkuu heti omalla laitteella, ja huoneen tila lähetetään aina kokonaisena. Kun viestit tai huoneiden kartat muuttuvat, kasvata `VERSIO`-numeroa tiedostossa `js/verkko.js`.
+Sama tapa kuin Juhlapelissä: yksi laite on isäntä ja muut yhdistävät siihen suoraan. Jos suora yhteys ei aukea, `js/vara.js` kuljettaa samat viestit salattuina julkisen viestipalvelun kautta. Oma hahmo liikkuu heti omalla laitteella, ja huoneen tila lähetetään aina kokonaisena. Kun viestit tai huoneiden kartat muuttuvat, kasvata `VERSIO`-numeroa tiedostossa `js/verkko.js`.
 
 ## Testit
 
 - `node test/huoneet.mjs` todistaa, että jokaisesta huoneesta pääsee pois ilman apuvälineitä ja kenenkään näkemättä. Aja aina, kun muutat huonetta.
 - `node test/koti.mjs` todistaa, että kotoa ehtii ulos ilman varusteita.
 - `node test/botit.mjs` ajaa tekoälykavereita joka huoneessa.
+- `node test/paivitys.js` julkaisee uuden version kesken kaiken ja katsoo, että se tulee näkyviin.
+- `node test/reitti.js` kokeilee yhdistymistä, kun suora reitti laitteiden välillä on poikki (ohje tiedoston alussa).
 - `node test/selain.js` pelaa oikeaa peliä selaimessa, myös moninpeliä (ohje tiedoston alussa).
